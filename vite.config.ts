@@ -4,7 +4,7 @@ import tailwindcss from '@tailwindcss/vite'
 import path from 'path'
 
 export default defineConfig({
-  base: '/cracker-web/',
+  base: '/Proyect-Construcciones/',
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: {
