@@ -1,6 +1,8 @@
 import { useState, useEffect, useCallback } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { motion, AnimatePresence, useMotionValue } from 'framer-motion'
 import { ArrowRight, Building2, Award, Users, ChevronDown, ChevronLeft, ChevronRight } from 'lucide-react'
+import { useCountUp } from '../../hooks/useCountUp'
+import { wordRevealContainer, wordRevealItem } from '../../animations/variants'
 
 // Importar imágenes
 import obras1 from '../../assets/images/obras1.jpeg'
@@ -64,18 +66,30 @@ const slides = [
   },
 ]
 
-const stats = [
-  { number: '500+', label: 'Proyectos', icon: Building2 },
-  { number: '13+', label: 'Años', icon: Award },
-  { number: '50+', label: 'Expertos', icon: Users },
+const statsData = [
+  { number: 500, suffix: '+', label: 'Proyectos', icon: Building2 },
+  { number: 13, suffix: '+', label: 'Años', icon: Award },
+  { number: 50, suffix: '+', label: 'Expertos', icon: Users },
 ]
 
 // Imágenes para el carrusel visual (miniaturas)
 const carouselImages = [obras1, obras2, obras3, obras4, obras5, obras6, obras7]
 
+function AnimatedStat({ number, suffix, label, icon: Icon }: { number: number; suffix: string; label: string; icon: typeof Building2 }) {
+  const { ref, display } = useCountUp({ end: number, suffix, duration: 2.5 })
+  return (
+    <div className="crk-hero-carousel__stat">
+      <Icon size={20} className="crk-hero-carousel__stat-icon" />
+      <span ref={ref} className="crk-hero-carousel__stat-number">{display}</span>
+      <span className="crk-hero-carousel__stat-label">{label}</span>
+    </div>
+  )
+}
+
 export function Hero() {
   const [currentSlide, setCurrentSlide] = useState(0)
   const [isAutoPlaying, setIsAutoPlaying] = useState(true)
+  const dragX = useMotionValue(0)
 
   const nextSlide = useCallback(() => {
     setCurrentSlide((prev) => (prev + 1) % slides.length)
@@ -88,7 +102,18 @@ export function Hero() {
   const goToSlide = (index: number) => {
     setCurrentSlide(index)
     setIsAutoPlaying(false)
-    // Reanudar autoplay después de 10 segundos
+    setTimeout(() => setIsAutoPlaying(true), 10000)
+  }
+
+  const handleDragEnd = (_: unknown, info: { offset: { x: number }; velocity: { x: number } }) => {
+    const swipe = info.offset.x
+    const velocity = info.velocity.x
+    if (swipe < -50 || velocity < -500) {
+      nextSlide()
+    } else if (swipe > 50 || velocity > 500) {
+      prevSlide()
+    }
+    setIsAutoPlaying(false)
     setTimeout(() => setIsAutoPlaying(true), 10000)
   }
 
@@ -103,19 +128,19 @@ export function Hero() {
 
   return (
     <section id="inicio" className="crk-hero-carousel">
-      {/* Fondo con transición suave crossfade */}
+      {/* Fondo con Ken Burns zoom + crossfade */}
       <div className="crk-hero-carousel__bg-container">
         <AnimatePresence initial={false}>
           <motion.div
             key={currentSlide}
             className="crk-hero-carousel__bg"
             style={{ backgroundImage: `url(${currentData.background})` }}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
+            initial={{ opacity: 0, scale: 1.1 }}
+            animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0 }}
             transition={{
-              duration: 0.8,
-              ease: [0.4, 0, 0.2, 1]
+              opacity: { duration: 0.8, ease: [0.4, 0, 0.2, 1] },
+              scale: { duration: 8, ease: 'linear' },
             }}
           />
         </AnimatePresence>
@@ -130,26 +155,50 @@ export function Hero() {
             <motion.div
               key={currentSlide}
               className="crk-hero-carousel__text-content"
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
               exit={{ opacity: 0, y: -20 }}
-              transition={{ duration: 0.6 }}
+              transition={{ duration: 0.5 }}
             >
               {/* Categoría */}
-              <div className="crk-hero-carousel__category">
+              <motion.div
+                className="crk-hero-carousel__category"
+                initial={{ opacity: 0, x: -20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.5, delay: 0.1 }}
+              >
                 <span className="crk-hero-carousel__category-dot" />
                 {currentData.category}
-              </div>
+              </motion.div>
 
-              {/* Título */}
-              <h1 className="crk-hero-carousel__title">
-                {currentData.title}
-              </h1>
+              {/* Título con word reveal */}
+              <motion.h1
+                className="crk-hero-carousel__title"
+                variants={wordRevealContainer}
+                initial="hidden"
+                animate="visible"
+                style={{ perspective: '1000px' }}
+              >
+                {currentData.title.split(' ').map((word, i) => (
+                  <motion.span
+                    key={`${currentSlide}-${i}`}
+                    variants={wordRevealItem}
+                    style={{ display: 'inline-block', marginRight: '0.3em' }}
+                  >
+                    {word}
+                  </motion.span>
+                ))}
+              </motion.h1>
 
               {/* Descripción */}
-              <p className="crk-hero-carousel__description">
+              <motion.p
+                className="crk-hero-carousel__description"
+                initial={{ opacity: 0, y: 15 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.4 }}
+              >
                 {currentData.description}
-              </p>
+              </motion.p>
             </motion.div>
           </AnimatePresence>
 
@@ -169,24 +218,20 @@ export function Hero() {
             </a>
           </motion.div>
 
-          {/* Stats */}
+          {/* Stats animados */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.6 }}
             className="crk-hero-carousel__stats"
           >
-            {stats.map((stat, index) => (
-              <div key={index} className="crk-hero-carousel__stat">
-                <stat.icon size={20} className="crk-hero-carousel__stat-icon" />
-                <span className="crk-hero-carousel__stat-number">{stat.number}</span>
-                <span className="crk-hero-carousel__stat-label">{stat.label}</span>
-              </div>
+            {statsData.map((stat, index) => (
+              <AnimatedStat key={index} {...stat} />
             ))}
           </motion.div>
         </div>
 
-        {/* Lado derecho - Carrusel de miniaturas */}
+        {/* Lado derecho - Carrusel de miniaturas con swipe */}
         <motion.div
           initial={{ opacity: 0, x: 50 }}
           animate={{ opacity: 1, x: 0 }}
@@ -194,8 +239,15 @@ export function Hero() {
           className="crk-hero-carousel__right"
         >
           <div className="crk-hero-carousel__thumbnails">
-            {/* Imagen principal del carrusel */}
-            <div className="crk-hero-carousel__main-thumb">
+            {/* Imagen principal del carrusel - con drag para swipe */}
+            <motion.div
+              className="crk-hero-carousel__main-thumb"
+              drag="x"
+              dragConstraints={{ left: 0, right: 0 }}
+              dragElastic={0.15}
+              onDragEnd={handleDragEnd}
+              style={{ x: dragX, touchAction: 'pan-y' }}
+            >
               <AnimatePresence mode="wait">
                 <motion.img
                   key={currentSlide}
@@ -205,9 +257,10 @@ export function Hero() {
                   animate={{ opacity: 1, x: 0 }}
                   exit={{ opacity: 0, x: -100 }}
                   transition={{ duration: 0.5 }}
+                  draggable={false}
                 />
               </AnimatePresence>
-            </div>
+            </motion.div>
 
             {/* Miniaturas siguientes */}
             <div className="crk-hero-carousel__next-thumbs">
@@ -221,7 +274,7 @@ export function Hero() {
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
                   >
-                    <img src={carouselImages[index]} alt={`Proyecto ${index + 1}`} />
+                    <img src={carouselImages[index]} alt={`Proyecto ${index + 1}`} loading="lazy" />
                     <div className="crk-hero-carousel__thumb-overlay">
                       <span className="crk-hero-carousel__thumb-label">
                         {slides[index % slides.length]?.category || 'Proyecto'}

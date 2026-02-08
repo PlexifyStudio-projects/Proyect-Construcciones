@@ -1,6 +1,8 @@
 import { motion } from 'framer-motion'
 import { Compass, Shield, Clock, Award } from 'lucide-react'
 import aboutImg from '../../assets/images/aboutus.jpeg'
+import { useCountUp } from '../../hooks/useCountUp'
+import { clipReveal, fadeInRight, staggerContainer, staggerItem } from '../../animations/variants'
 
 const values = [
   {
@@ -24,6 +26,24 @@ const values = [
     description: 'Cada detalle refleja nuestro estándar de calidad.',
   },
 ]
+
+function ExperienceCounter() {
+  const { ref, display } = useCountUp({ end: 13, suffix: '+', duration: 2 })
+  return (
+    <motion.div
+      initial={{ opacity: 0, scale: 0.9 }}
+      whileInView={{ opacity: 1, scale: 1 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.6, delay: 0.4 }}
+      className="crk-about__experience-card"
+    >
+      <span ref={ref} className="crk-about__experience-number">{display}</span>
+      <span className="crk-about__experience-text">
+        Años de<br />Experiencia
+      </span>
+    </motion.div>
+  )
+}
 
 export function About() {
   return (
@@ -52,48 +72,37 @@ export function About() {
 
         {/* Contenido principal */}
         <div className="crk-about__content">
-          {/* Columna izquierda - Imagen */}
+          {/* Columna izquierda - Imagen con clip-path reveal */}
           <motion.div
-            initial={{ opacity: 0, x: -40 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial="hidden"
+            whileInView="visible"
             viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
             className="crk-about__image-wrapper"
           >
-            <div className="crk-about__image-container">
+            <motion.div className="crk-about__image-container" variants={clipReveal}>
               <img
                 src={aboutImg}
                 alt="Construcción profesional"
                 className="crk-about__image"
+                loading="lazy"
               />
               {/* Overlay decorativo */}
               <div className="crk-about__image-overlay" />
 
               {/* Marco decorativo */}
               <div className="crk-about__image-frame" />
-            </div>
-
-            {/* Tarjeta de experiencia */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.4 }}
-              className="crk-about__experience-card"
-            >
-              <span className="crk-about__experience-number">13+</span>
-              <span className="crk-about__experience-text">
-                Años de<br />Experiencia
-              </span>
             </motion.div>
+
+            {/* Tarjeta de experiencia con contador animado */}
+            <ExperienceCounter />
           </motion.div>
 
           {/* Columna derecha - Texto */}
           <motion.div
-            initial={{ opacity: 0, x: 40 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            variants={fadeInRight}
+            initial="hidden"
+            whileInView="visible"
             viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
             className="crk-about__text"
           >
             <p className="crk-about__intro">
@@ -114,15 +123,18 @@ export function About() {
               <cite>— Romel Aranda, Fundador</cite>
             </blockquote>
 
-            {/* Valores */}
-            <div className="crk-about__values">
-              {values.map((value, index) => (
+            {/* Valores con stagger */}
+            <motion.div
+              className="crk-about__values"
+              variants={staggerContainer}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+            >
+              {values.map((value) => (
                 <motion.div
                   key={value.title}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: index * 0.1 }}
+                  variants={staggerItem}
                   className="crk-about__value"
                 >
                   <div className="crk-about__value-icon">
@@ -134,7 +146,7 @@ export function About() {
                   </div>
                 </motion.div>
               ))}
-            </div>
+            </motion.div>
           </motion.div>
         </div>
       </div>

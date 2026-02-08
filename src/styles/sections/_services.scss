@@ -896,6 +896,61 @@ $services-gold-glow: rgba($gold, 0.5);
     }
   }
 
+  // ========== MOBILE SERVICES CAROUSEL ==========
+  &__carousel {
+    margin-bottom: 60px;
+    position: relative;
+  }
+
+  &__carousel-progress {
+    height: 3px;
+    background: rgba($gold, 0.15);
+    border-radius: 2px;
+    margin-bottom: 24px;
+    overflow: hidden;
+  }
+
+  &__carousel-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, $gold, $gold-light);
+    border-radius: 2px;
+    transform-origin: left;
+  }
+
+  &__carousel-dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 24px;
+  }
+
+  &__carousel-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: none;
+    background: rgba($gold, 0.25);
+    cursor: pointer;
+    padding: 0;
+    transition: all 0.3s ease;
+
+    &:hover {
+      background: rgba($gold, 0.5);
+    }
+
+    &--active {
+      background: $gold;
+      width: 28px;
+      border-radius: 5px;
+      box-shadow: 0 0 12px rgba($gold, 0.4);
+    }
+  }
+
+  // Showcase standalone (mobile)
+  &__showcase--standalone {
+    margin-bottom: 60px;
+  }
+
   // ========== BOTTOM CTA SECTION ==========
   &__cta-section {
     position: relative;

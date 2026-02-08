@@ -1,5 +1,7 @@
 import { motion } from 'framer-motion'
 import { Star, Quote, MessageSquare } from 'lucide-react'
+import { useCountUp } from '../../hooks/useCountUp'
+import { fadeInLeft } from '../../animations/variants'
 
 const testimonials = [
   {
@@ -48,6 +50,51 @@ const testimonials = [
   },
 ]
 
+// Duplicar para marquee infinito
+const marqueeItems = [...testimonials, ...testimonials]
+
+function RatingCounter() {
+  const { ref, display } = useCountUp({ end: 5.0, decimals: 1, duration: 2 })
+  return <span ref={ref} className="crk-testimonials__rating-score">{display}</span>
+}
+
+function TestimonialCard({ testimonial }: { testimonial: typeof testimonials[0] }) {
+  return (
+    <div className="crk-testimonials__card">
+      {/* Header */}
+      <div className="crk-testimonials__card-header">
+        <Quote size={28} className="crk-testimonials__card-quote" />
+        <div className="crk-testimonials__card-stars">
+          {[...Array(testimonial.rating)].map((_, i) => (
+            <Star key={i} size={14} fill="currentColor" />
+          ))}
+        </div>
+      </div>
+
+      {/* Content */}
+      <p className="crk-testimonials__card-content">
+        "{testimonial.content}"
+      </p>
+
+      {/* Author */}
+      <div className="crk-testimonials__card-author">
+        <div className="crk-testimonials__card-avatar">
+          {testimonial.initials}
+        </div>
+        <div className="crk-testimonials__card-info">
+          <h4 className="crk-testimonials__card-name">{testimonial.name}</h4>
+          <span className="crk-testimonials__card-role">
+            {testimonial.role} • {testimonial.location}
+          </span>
+        </div>
+        <span className="crk-testimonials__card-badge">
+          {testimonial.project}
+        </span>
+      </div>
+    </div>
+  )
+}
+
 export function Testimonials() {
   return (
     <section id="testimonios" className="crk-testimonials">
@@ -61,10 +108,10 @@ export function Testimonials() {
         <div className="crk-testimonials__layout">
           {/* Left Side - Header */}
           <motion.div
-            initial={{ opacity: 0, x: -40 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            variants={fadeInLeft}
+            initial="hidden"
+            whileInView="visible"
             viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
             className="crk-testimonials__header"
           >
             <div className="crk-testimonials__eyebrow">
@@ -85,7 +132,7 @@ export function Testimonials() {
 
             {/* Rating Summary */}
             <div className="crk-testimonials__rating">
-              <span className="crk-testimonials__rating-score">5.0</span>
+              <RatingCounter />
               <div className="crk-testimonials__rating-info">
                 <div className="crk-testimonials__rating-stars">
                   {[...Array(5)].map((_, i) => (
@@ -99,69 +146,27 @@ export function Testimonials() {
             </div>
           </motion.div>
 
-          {/* Right Side - Testimonial Cards */}
-          <motion.div
-            className="crk-testimonials__cards"
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={{
-              hidden: { opacity: 0 },
-              visible: {
-                opacity: 1,
-                transition: {
-                  staggerChildren: 0.1,
-                  delayChildren: 0.2,
+          {/* Right Side - Marquee auto-scroll */}
+          <div className="crk-testimonials__marquee-wrapper">
+            <div className="crk-testimonials__marquee-fade crk-testimonials__marquee-fade--left" />
+            <div className="crk-testimonials__marquee-fade crk-testimonials__marquee-fade--right" />
+            <motion.div
+              className="crk-testimonials__marquee"
+              animate={{ x: ['0%', '-50%'] }}
+              transition={{
+                x: {
+                  duration: 30,
+                  repeat: Infinity,
+                  ease: 'linear',
                 },
-              },
-            }}
-          >
-            {testimonials.map((testimonial) => (
-              <motion.div
-                key={testimonial.id}
-                variants={{
-                  hidden: { opacity: 0, x: 40 },
-                  visible: {
-                    opacity: 1,
-                    x: 0,
-                    transition: { duration: 0.5, ease: [0.23, 1, 0.32, 1] },
-                  },
-                }}
-                className="crk-testimonials__card"
-              >
-                {/* Header */}
-                <div className="crk-testimonials__card-header">
-                  <Quote size={28} className="crk-testimonials__card-quote" />
-                  <div className="crk-testimonials__card-stars">
-                    {[...Array(testimonial.rating)].map((_, i) => (
-                      <Star key={i} size={14} fill="currentColor" />
-                    ))}
-                  </div>
-                </div>
-
-                {/* Content */}
-                <p className="crk-testimonials__card-content">
-                  "{testimonial.content}"
-                </p>
-
-                {/* Author */}
-                <div className="crk-testimonials__card-author">
-                  <div className="crk-testimonials__card-avatar">
-                    {testimonial.initials}
-                  </div>
-                  <div className="crk-testimonials__card-info">
-                    <h4 className="crk-testimonials__card-name">{testimonial.name}</h4>
-                    <span className="crk-testimonials__card-role">
-                      {testimonial.role} • {testimonial.location}
-                    </span>
-                  </div>
-                  <span className="crk-testimonials__card-badge">
-                    {testimonial.project}
-                  </span>
-                </div>
-              </motion.div>
-            ))}
-          </motion.div>
+              }}
+              whileHover={{ animationPlayState: 'paused' }}
+            >
+              {marqueeItems.map((testimonial, idx) => (
+                <TestimonialCard key={`${testimonial.id}-${idx}`} testimonial={testimonial} />
+              ))}
+            </motion.div>
+          </div>
         </div>
       </div>
     </section>

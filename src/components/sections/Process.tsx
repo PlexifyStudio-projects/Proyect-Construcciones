@@ -1,5 +1,5 @@
 import { motion, AnimatePresence } from 'framer-motion'
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 import {
   MessageSquare,
   ClipboardList,
@@ -11,6 +11,7 @@ import {
   ChevronLeft,
   ChevronRight,
 } from 'lucide-react'
+import { scaleIn } from '../../animations/variants'
 
 const steps = [
   {
@@ -67,16 +68,28 @@ export function Process() {
   const [currentStep, setCurrentStep] = useState(0)
   const [isAutoPlaying, setIsAutoPlaying] = useState(true)
 
-  const nextStep = () => {
+  const nextStep = useCallback(() => {
     setCurrentStep((prev) => (prev + 1) % steps.length)
-  }
+  }, [])
 
-  const prevStep = () => {
+  const prevStep = useCallback(() => {
     setCurrentStep((prev) => (prev - 1 + steps.length) % steps.length)
-  }
+  }, [])
 
   const goToStep = (index: number) => {
     setCurrentStep(index)
+    setIsAutoPlaying(false)
+    setTimeout(() => setIsAutoPlaying(true), 10000)
+  }
+
+  const handleDragEnd = (_: unknown, info: { offset: { x: number }; velocity: { x: number } }) => {
+    const swipe = info.offset.x
+    const velocity = info.velocity.x
+    if (swipe < -50 || velocity < -500) {
+      nextStep()
+    } else if (swipe > 50 || velocity > 500) {
+      prevStep()
+    }
     setIsAutoPlaying(false)
     setTimeout(() => setIsAutoPlaying(true), 10000)
   }
@@ -86,7 +99,7 @@ export function Process() {
     if (!isAutoPlaying) return
     const interval = setInterval(nextStep, 5000)
     return () => clearInterval(interval)
-  }, [isAutoPlaying])
+  }, [isAutoPlaying, nextStep])
 
   const step = steps[currentStep]
   const progress = ((currentStep + 1) / steps.length) * 100
@@ -163,21 +176,33 @@ export function Process() {
             <ChevronLeft size={24} />
           </button>
 
-          {/* Step Content */}
-          <div className="crk-process-v2__content">
+          {/* Step Content - with swipe support */}
+          <motion.div
+            className="crk-process-v2__content"
+            drag="x"
+            dragConstraints={{ left: 0, right: 0 }}
+            dragElastic={0.15}
+            onDragEnd={handleDragEnd}
+            style={{ touchAction: 'pan-y' }}
+          >
             <AnimatePresence mode="wait">
               <motion.div
                 key={currentStep}
-                initial={{ opacity: 0, x: 50 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: -50 }}
-                transition={{ duration: 0.4, ease: 'easeOut' }}
+                initial={{ opacity: 0, x: 50, scale: 0.95 }}
+                animate={{ opacity: 1, x: 0, scale: 1 }}
+                exit={{ opacity: 0, x: -50, scale: 0.95 }}
+                transition={{ duration: 0.4, ease: [0.23, 1, 0.32, 1] }}
                 className="crk-process-v2__step"
               >
-                {/* Icon */}
-                <div className="crk-process-v2__step-icon">
+                {/* Icon with scaleIn */}
+                <motion.div
+                  className="crk-process-v2__step-icon"
+                  variants={scaleIn}
+                  initial="hidden"
+                  animate="visible"
+                >
                   <step.icon size={40} strokeWidth={1.5} />
-                </div>
+                </motion.div>
 
                 {/* Info */}
                 <div className="crk-process-v2__step-info">
@@ -189,17 +214,23 @@ export function Process() {
                   {/* Details */}
                   <ul className="crk-process-v2__step-details">
                     {step.details.map((detail, idx) => (
-                      <li key={idx} className="crk-process-v2__step-detail">
+                      <motion.li
+                        key={idx}
+                        className="crk-process-v2__step-detail"
+                        initial={{ opacity: 0, x: 10 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ duration: 0.3, delay: 0.2 + idx * 0.08 }}
+                      >
                         <CheckCircle2 size={14} />
                         {detail}
-                      </li>
+                      </motion.li>
                     ))}
                   </ul>
 
                 </div>
               </motion.div>
             </AnimatePresence>
-          </div>
+          </motion.div>
 
           {/* Navigation Right */}
           <button

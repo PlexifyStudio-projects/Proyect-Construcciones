@@ -173,6 +173,20 @@
     background: linear-gradient(90deg, $gold, $gold-light);
     border-radius: 2px;
     box-shadow: 0 0 10px rgba($gold, 0.5);
+    position: relative;
+
+    &::after {
+      content: '';
+      position: absolute;
+      right: -4px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 12px;
+      height: 12px;
+      background: $gold;
+      border-radius: 50%;
+      box-shadow: 0 0 12px rgba($gold, 0.8), 0 0 24px rgba($gold, 0.4);
+    }
   }
 
   // ========== CAROUSEL ==========

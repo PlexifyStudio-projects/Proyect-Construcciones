@@ -8,6 +8,7 @@ import {
   Building2,
   ArrowRight,
 } from 'lucide-react'
+import { fadeInLeft, fadeInRight, staggerContainer, staggerItem } from '../../animations/variants'
 
 const contactMethods = [
   {
@@ -109,24 +110,27 @@ export function Contact() {
         <div className="crk-contact__layout">
           {/* Left Side - Direct Contact */}
           <motion.div
-            initial={{ opacity: 0, x: -40 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            variants={fadeInLeft}
+            initial="hidden"
+            whileInView="visible"
             viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
             className="crk-contact__direct"
           >
             {/* Primary Contact Buttons */}
-            <div className="crk-contact__buttons">
-              {contactMethods.filter(m => m.primary).map((method, index) => (
+            <motion.div
+              className="crk-contact__buttons"
+              variants={staggerContainer}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+            >
+              {contactMethods.filter(m => m.primary).map((method) => (
                 <motion.a
                   key={method.title}
                   href={method.link}
                   target={method.title === 'WhatsApp' ? '_blank' : undefined}
                   rel={method.title === 'WhatsApp' ? 'noopener noreferrer' : undefined}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: index * 0.1 }}
+                  variants={staggerItem}
                   className={`crk-contact__btn crk-contact__btn--${method.title.toLowerCase()}`}
                 >
                   <div className="crk-contact__btn-icon">
@@ -139,7 +143,7 @@ export function Contact() {
                   <ArrowRight size={20} className="crk-contact__btn-arrow" />
                 </motion.a>
               ))}
-            </div>
+            </motion.div>
 
             {/* Emails */}
             <div className="crk-contact__emails">
@@ -184,10 +188,10 @@ export function Contact() {
 
           {/* Right Side - Services & Company */}
           <motion.div
-            initial={{ opacity: 0, x: 40 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            variants={fadeInRight}
+            initial="hidden"
+            whileInView="visible"
             viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
             className="crk-contact__services-wrapper"
           >
             <div className="crk-contact__services-card">

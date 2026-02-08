@@ -170,7 +170,44 @@ $testimonials-accent: #D4C4A8;
     color: $gris;
   }
 
-  // ========== CARDS CONTAINER ==========
+  // ========== MARQUEE WRAPPER ==========
+  &__marquee-wrapper {
+    position: relative;
+    overflow: hidden;
+    min-width: 0;
+  }
+
+  &__marquee-fade {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 60px;
+    z-index: 2;
+    pointer-events: none;
+
+    &--left {
+      left: 0;
+      background: linear-gradient(to right, $testimonials-bg, transparent);
+    }
+
+    &--right {
+      right: 0;
+      background: linear-gradient(to left, $testimonials-bg, transparent);
+    }
+  }
+
+  &__marquee {
+    display: flex;
+    gap: 20px;
+    width: max-content;
+    padding: 10px 0;
+
+    &:hover {
+      animation-play-state: paused;
+    }
+  }
+
+  // ========== CARDS CONTAINER (legacy) ==========
   &__cards {
     display: flex;
     gap: 20px;
@@ -247,6 +284,10 @@ $testimonials-accent: #D4C4A8;
     @include max-md {
       flex: 0 0 300px;
       padding: 24px;
+    }
+
+    @include max-sm {
+      flex: 0 0 280px;
     }
   }
 

@@ -8,28 +8,28 @@
 $whatsapp-green: #25D366;
 
 .crk-whatsapp-btn {
-  position: fixed !important;
-  bottom: 28px !important;
-  right: 28px !important;
-  z-index: 9999 !important;
-  width: 60px !important;
-  height: 60px !important;
-  min-width: 60px !important;
-  min-height: 60px !important;
-  max-width: 60px !important;
-  max-height: 60px !important;
-  background: linear-gradient(135deg, #25D366 0%, #128C7E 100%) !important;
-  border-radius: 50% !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  color: #fff !important;
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  z-index: 9999;
+  width: 60px;
+  height: 60px;
+  min-width: 60px;
+  min-height: 60px;
+  max-width: 60px;
+  max-height: 60px;
+  background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
   box-shadow:
     0 4px 15px rgba(37, 211, 102, 0.4),
-    0 8px 30px rgba(0, 0, 0, 0.15) !important;
-  transition: all 0.3s cubic-bezier(0.25, 0.1, 0.25, 1) !important;
-  border: none !important;
-  cursor: pointer !important;
+    0 8px 30px rgba(0, 0, 0, 0.15);
+  transition: all 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+  border: none;
+  cursor: pointer;
 
   // Efecto de pulso
   &::before {
@@ -55,17 +55,17 @@ $whatsapp-green: #25D366;
   }
 
   svg {
-    color: #fff !important;
+    color: #fff;
     filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
     position: relative;
     z-index: 1;
   }
 
   &:hover {
-    transform: scale(1.1) translateY(-3px) !important;
+    transform: scale(1.1) translateY(-3px);
     box-shadow:
       0 8px 25px rgba(37, 211, 102, 0.5),
-      0 15px 40px rgba(0, 0, 0, 0.2) !important;
+      0 15px 40px rgba(0, 0, 0, 0.2);
 
     &::before {
       animation: none;
@@ -74,7 +74,7 @@ $whatsapp-green: #25D366;
   }
 
   &:active {
-    transform: scale(0.95) !important;
+    transform: scale(0.95);
   }
 }
 
@@ -86,29 +86,5 @@ $whatsapp-green: #25D366;
   50% {
     transform: scale(1.15);
     opacity: 0;
-  }
-}
-
-.crk-whatsapp {
-  position: fixed;
-  bottom: 24px;
-  right: 24px;
-  z-index: $z-fixed;
-  width: 56px;
-  height: 56px;
-  background-color: $whatsapp-green;
-  border-radius: 50%;
-  @include flex-center;
-  color: $blanco;
-  box-shadow: 0 4px 20px rgba($whatsapp-green, 0.3);
-  transition: all $transition-base;
-
-  &:hover {
-    transform: scale(1.1);
-    box-shadow: 0 6px 30px rgba($whatsapp-green, 0.4);
-  }
-
-  &:active {
-    transform: scale(0.95);
   }
 }

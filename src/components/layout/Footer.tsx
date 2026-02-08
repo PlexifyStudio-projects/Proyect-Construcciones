@@ -91,7 +91,7 @@ export function Footer() {
           </div>
 
           {/* Contact Info */}
-          <div className="crk-footer__section">
+          <div className="crk-footer__section crk-footer__section--full-sm">
             <h4 className="crk-footer__title">Contacto</h4>
             <ul className="crk-footer__contact">
               <li>

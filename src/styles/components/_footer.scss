@@ -44,8 +44,8 @@ $whatsapp-green: #25D366;
     }
 
     @include max-sm {
-      grid-template-columns: 1fr;
-      gap: 36px;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
     }
   }
 
@@ -53,10 +53,6 @@ $whatsapp-green: #25D366;
   &__brand {
     @include max-lg {
       grid-column: 1 / -1;
-    }
-
-    @include max-sm {
-      grid-column: auto;
     }
   }
 
@@ -153,8 +149,10 @@ $whatsapp-green: #25D366;
 
   // ========== SECTIONS ==========
   &__section {
-    @include max-sm {
-      text-align: left;
+    &--full-sm {
+      @include max-sm {
+        grid-column: 1 / -1;
+      }
     }
   }
 

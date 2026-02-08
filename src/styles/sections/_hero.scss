@@ -109,17 +109,23 @@
     font-family: $font-heading;
     font-size: clamp(2.8rem, 5.5vw, 4.5rem);
     font-weight: 400;
-    line-height: 1.05;
+    line-height: 1.15;
     color: $blanco;
     margin-bottom: 24px;
     letter-spacing: -0.02em;
     text-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+    perspective: 1000px;
 
-    // Efecto gradiente brillante
-    background: linear-gradient(135deg, $blanco 0%, rgba($blanco, 0.95) 50%, rgba($gold, 0.3) 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+    span {
+      // Word-by-word animation targets
+      display: inline-block;
+      // Gradiente brillante per-word
+      background: linear-gradient(135deg, $blanco 0%, rgba($blanco, 0.95) 50%, rgba($gold, 0.3) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
   }
 
   // ========== DESCRIPCIÓN ==========
@@ -288,6 +294,12 @@
     overflow: hidden;
     box-shadow: 0 25px 80px rgba(0, 0, 0, 0.5);
     border: 1px solid rgba($blanco, 0.1);
+    touch-action: pan-y;
+    cursor: grab;
+
+    &:active {
+      cursor: grabbing;
+    }
 
     img {
       width: 100%;
@@ -556,6 +568,16 @@
       padding: 100px 20px 120px;
     }
 
+    &__bg-overlay {
+      background: linear-gradient(
+        135deg,
+        rgba($dark-bg-1, 0.95) 0%,
+        rgba($dark-bg-1, 0.85) 40%,
+        rgba($dark-bg-1, 0.7) 70%,
+        rgba($dark-bg-1, 0.5) 100%
+      );
+    }
+
     &__category {
       font-size: 9px;
       padding: 8px 14px;
@@ -581,12 +603,13 @@
     }
 
     &__stats {
-      flex-wrap: wrap;
-      gap: 20px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
     }
 
     &__stat {
-      min-width: calc(50% - 10px);
+      min-width: auto;
     }
 
     &__stat-number {

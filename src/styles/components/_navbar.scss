@@ -34,6 +34,10 @@
       &:hover {
         color: $gold;
       }
+
+      &--active {
+        color: $gold;
+      }
     }
 
     .crk-navbar__link-icon {
@@ -142,6 +146,20 @@
         transform: scale(1.1);
       }
     }
+
+    // Active section highlight
+    &--active {
+      color: $gold;
+
+      &::after {
+        width: calc(100% - 32px);
+      }
+
+      .crk-navbar__link-icon {
+        opacity: 1;
+        color: $gold;
+      }
+    }
   }
 
   &__link-icon {
@@ -231,6 +249,16 @@
     &:hover {
       color: $gold;
       padding-left: 20px;
+    }
+
+    &--active {
+      color: $gold;
+      padding-left: 20px;
+      background: rgba($gold, 0.05);
+
+      svg {
+        opacity: 1;
+      }
     }
 
     &:last-of-type {
