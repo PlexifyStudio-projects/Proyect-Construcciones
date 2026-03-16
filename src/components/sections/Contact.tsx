@@ -223,8 +223,8 @@ export function Contact() {
                   <Building2 size={24} strokeWidth={1.5} />
                 </div>
                 <div className="crk-contact__company-info">
-                  <span className="crk-contact__company-name">Construcciones El Cracker</span>
-                  <span className="crk-contact__company-legal">Romel Aranda Pastor - EIRL</span>
+                  <span className="crk-contact__company-name">Construcciones Romel Ampelio Aranda Pastor</span>
+                  <span className="crk-contact__company-legal">E.I.R.L.</span>
                 </div>
               </div>
 

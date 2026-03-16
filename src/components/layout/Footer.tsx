@@ -35,12 +35,12 @@ export function Footer() {
                 <Building2 size={22} strokeWidth={1.5} />
               </div>
               <div className="crk-footer__logo-text">
-                <span className="crk-footer__logo-name">El Cracker</span>
-                <span className="crk-footer__logo-tagline">Construcciones</span>
+                <span className="crk-footer__logo-name">Romel Ampelio Aranda Pastor</span>
+                <span className="crk-footer__logo-tagline">Construcciones E.I.R.L.</span>
               </div>
             </div>
             <p className="crk-footer__description">
-              Construcciones El Cracker - Romel Aranda Pastor EIRL.
+              Construcciones Romel Ampelio Aranda Pastor E.I.R.L.
               Construyendo con calidad, compromiso y excelencia en Santiago y toda la Región Metropolitana.
             </p>
             {/* Direct Contact */}
@@ -128,7 +128,7 @@ export function Footer() {
         {/* Bottom Bar */}
         <div className="crk-footer__bottom">
           <p className="crk-footer__copyright">
-            © {currentYear} Construcciones El Cracker - Romel Aranda Pastor EIRL. Todos los derechos reservados.
+            © {currentYear} Construcciones Romel Ampelio Aranda Pastor E.I.R.L. Todos los derechos reservados.
           </p>
           <p className="crk-footer__credits">
             Construyendo sueños en Chile

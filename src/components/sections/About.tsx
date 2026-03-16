@@ -106,7 +106,7 @@ export function About() {
             className="crk-about__text"
           >
             <p className="crk-about__intro">
-              <strong>Romel Aranda Pastor Construcciones EIRL</strong> es una empresa
+              <strong>Construcciones Romel Ampelio Aranda Pastor E.I.R.L.</strong> es una empresa
               chilena fundada en 2013, dedicada a transformar espacios con pasión,
               profesionalismo y un compromiso inquebrantable con la excelencia.
             </p>

@@ -61,7 +61,7 @@ export function Navbar() {
         <a href="#inicio" className="crk-navbar__logo">
           <img
             src={`${import.meta.env.BASE_URL}images/logo.jpg`}
-            alt="Construcciones El Cracker"
+            alt="Construcciones Romel Ampelio Aranda Pastor E.I.R.L."
             className="crk-navbar__logo-img"
           />
         </a>
